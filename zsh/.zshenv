@@ -23,8 +23,10 @@ do
     [[ ":$PATH:" != *":$real_path:"* ]] && PATH="$real_path:${PATH}"
   fi
 done
-. "$HOME/.cargo/env"
 
 # If Cargo has env, source it
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
+
+# Disable CD wrapper for Claude sessions
+[[ -n "$CLAUDECODE" ]] && export _ZO_DOCTOR=0
 
