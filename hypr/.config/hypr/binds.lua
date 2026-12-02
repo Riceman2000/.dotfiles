@@ -55,8 +55,12 @@ hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" })) -- Hyprland d
 hl.bind("ALT + F10", hl.dsp.window.fullscreen({ mode = "maximized" }))
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 
--- Focus between windows (Hyprland default), move windows with Shift,
--- move to the other monitor with Ctrl+Shift. Arrows and vim keys both work.
+-- Super: focus between windows (Hyprland default).
+-- Super+Shift: move the window; left / right past the screen edge goes to the
+-- other monitor.
+-- Super+Ctrl+left / right: move the whole workspace to the other monitor, until it
+-- closes or Hyprland restarts; then its monitor from rules.lua (if any) applies again.
+-- Arrows and vim keys both work.
 local directions = {
     { arrow = "left",  vim = "H", monitor = "l" },
     { arrow = "down",  vim = "J" },
@@ -68,7 +72,7 @@ for _, d in ipairs(directions) do
         hl.bind(mod .. " + " .. key, hl.dsp.focus({ direction = d.arrow }))
         hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ direction = d.arrow }))
         if d.monitor then
-            hl.bind(mod .. " + CTRL + SHIFT + " .. key, hl.dsp.window.move({ monitor = d.monitor }))
+            hl.bind(mod .. " + CTRL + " .. key, hl.dsp.workspace.move({ monitor = d.monitor }))
         end
     end
 end
@@ -117,10 +121,7 @@ hl.bind(mod .. " + SHIFT + Page_Down", hl.dsp.window.move({ workspace = "r+1" })
 -- Super+Tab: back to the workspace you were on before (press again to return).
 hl.bind(mod .. " + Tab", hl.dsp.focus({ workspace = "previous" }))
 
--- Move the current workspace, with its windows, to the left / right monitor.
--- Until it closes or Hyprland restarts; then its monitor from rules.lua (if any) applies again.
-hl.bind(mod .. " + ALT + H", hl.dsp.workspace.move({ monitor = "l" }))
-hl.bind(mod .. " + ALT + L", hl.dsp.workspace.move({ monitor = "r" }))
+-- Moving a workspace to the other monitor is under WINDOWS, with the other arrow binds.
 
 hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
